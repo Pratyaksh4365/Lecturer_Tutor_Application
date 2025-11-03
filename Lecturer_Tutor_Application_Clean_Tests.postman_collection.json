@@ -544,7 +544,7 @@
               "script": {
                 "exec": [
                   "pm.test('Missing skills should cause error', function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "    pm.response.to.have.status.oneOf([400, 500]);",
                   "});",
                   "",
                   "console.log('Error handling test passed - missing skills properly rejected');"

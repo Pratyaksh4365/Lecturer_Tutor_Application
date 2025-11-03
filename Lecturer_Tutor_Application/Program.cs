@@ -23,7 +23,30 @@ builder.Services.AddControllers();
 
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+app.UseCors("AllowFrontend");
+
+// Add an endpoint for handling OPTIONS requests to /api/tutors (for CORS preflight)
+// app.MapMethods("/api/tutors", ["OPTIONS"], (HttpContext context) =>
+// {
+//     context.Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:3000");
+//     context.Response.Headers.Append("Access-Control-Allow-Methods", "POST, OPTIONS");
+//     context.Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+//     return Results.StatusCode(200);
+// });
+
+
 
 
 if (app.Environment.IsDevelopment())

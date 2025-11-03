@@ -205,3 +205,4 @@ The application uses SQLite by default. Connection string and database settings 
 **Version**: 1.0.0  
 **Last Updated**: October 2025  
 **Minimum Requirements**: .NET 9, SQLite 3.0+
+
